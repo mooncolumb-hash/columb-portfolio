@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101017">
+  <meta name="description" content="Веб-разработка, цифровые проекты и немного лунного света.">
+  <title>Лунное портфолио — веб-разработка</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+  <script>
+    const pageParams = new URLSearchParams(location.search);
+    if (['kadr', 'selene', 'nordline-auto', 'orbit', 'atomy', 'bloom'].includes(pageParams.get('project'))) {
+      document.documentElement.setAttribute('data-case-entry', '');
+    }
+    if (!document.documentElement.hasAttribute('data-case-entry') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const root = document.documentElement;
+      root.classList.add('intro-pending');
+      setTimeout(() => root.classList.remove('intro-pending'), 5000);
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project-cases.css">
+  <script defer src="assets/gsap.min.js"></script>
+  <script defer src="moon.js"></script>
+  <script defer src="project-cases.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="assets/chibi-clips.js"></script>
+  <script defer src="chibi.js"></script>
+</head>
+<body>
+<div id="portfolio-home">
+  <div class="loader" aria-hidden="true">
+    <div class="loader-moon">
+      <canvas class="loader-moon-dots"></canvas>
+    </div>
+  </div>
+  <a class="skip-link" href="#projects">Перейти к проектам</a>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <header class="header">
+    <nav class="header-nav" aria-label="Основная навигация">
+      <a href="#about">Обо мне</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contact">Контакт</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="moon-scene" aria-hidden="true">
+        <div class="moon-halo"></div>
+        <img id="moon-texture" src="assets/moon.png" alt="" fetchpriority="high" hidden>
+        <canvas class="hero-moon-dots"></canvas>
+      </div>
+      <div class="hero-content">
+        <h1><span>Full-stack</span> <span>разработчик</span></h1>
+        <p class="hero-description">Разрабатываю веб-приложения, PWA и мини-приложения для Telegram и MAX. Создаю ИИ-агентов и собираю контент-заводы, которые превращают исходные материалы в контент, готовый к публикации.</p>
+        <a class="pearl-button" href="#projects">Исследовать проекты</a>
+      </div>
+    </section>
+    <section class="about section" id="about" aria-labelledby="about-name">
+      <p class="about-statement" data-scroll><span class="scroll-copy">Создаю продукты вокруг потребностей людей: погружаюсь в задачи аудитории, чтобы каждый проект был по-настоящему удобным и решал конкретные проблемы пользователей.</span></p>
+      <p class="about-label" data-scroll><span class="scroll-copy">Обо мне</span></p>
+      <div class="about-profile">
+        <span class="scroll-divider" data-scroll aria-hidden="true"></span>
+        <h2 class="about-name" id="about-name" data-scroll><span class="scroll-copy">Columb</span></h2>
+        <div class="about-bio">
+          <p data-scroll><span class="scroll-copy">Я fullstack-разработчик, стремящийся превращать идеи в креативные решения. В своих проектах я отвечаю за весь цикл разработки — от пользовательского интерфейса до серверной логики.</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="stack section" id="stack" aria-labelledby="stack-title">
+      <h2 id="stack-title" data-scroll><span class="scroll-copy">Мой стек</span></h2>
+      <div class="stack-row">
+        <span class="scroll-divider" data-scroll aria-hidden="true"></span>
+        <h3 data-scroll><span class="scroll-copy">Frontend</span></h3>
+        <ul class="stack-items" data-scroll>
+          <li class="scroll-copy">HTML</li>
+          <li class="scroll-copy">CSS</li>
+          <li class="scroll-copy">JavaScript</li>
+          <li class="scroll-copy">TypeScript</li>
+          <li class="scroll-copy">React</li>
+          <li class="scroll-copy">Next.js</li>
+          <li class="scroll-copy">GSAP</li>
+        </ul>
+      </div>
+      <div class="stack-row">
+        <span class="scroll-divider" data-scroll aria-hidden="true"></span>
+        <h3 data-scroll><span class="scroll-copy">Backend</span></h3>
+        <ul class="stack-items" data-scroll>
+          <li class="scroll-copy">Node.js</li>
+        </ul>
+      </div>
+      <div class="stack-row">
+        <span class="scroll-divider" data-scroll aria-hidden="true"></span>
+        <h3 data-scroll><span class="scroll-copy">Инструменты</span></h3>
+        <ul class="stack-items" data-scroll>
+          <li class="scroll-copy">Git</li>
+          <li class="scroll-copy">GitHub</li>
+          <li class="scroll-copy">Figma</li>
+          <li class="scroll-copy">Codex</li>
+        </ul>
+        <span class="scroll-divider scroll-divider-bottom" data-scroll aria-hidden="true"></span>
+      </div>
+    </section>
+    <section class="projects section" id="projects">
+      <div class="projects-heading">
+        <h2 data-scroll><span class="scroll-copy">Избранные <span class="projects-heading-end">проекты<span class="projects-moon-phase" aria-hidden="true"></span></span></span></h2>
+      </div>
+      <div class="project-list">
+        <svg class="project-icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <path id="project-open-box" d="M11 5.5H6A2.5 2.5 0 0 0 3.5 8v10A2.5 2.5 0 0 0 6 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-5" pathLength="1"/>
+            <path id="project-open-shaft" d="m10.5 13.5 10-10" pathLength="1"/>
+            <path id="project-open-tip" d="M15 3.5h5.5V9" pathLength="1"/>
+          </defs>
+        </svg>
+        <a class="project" href="?project=kadr" data-project="kadr" data-scroll>
+          <span class="scroll-divider" data-scroll aria-hidden="true"></span>
+          <span class="project-name scroll-copy">
+            <span class="project-title">Кадр</span>
+            <svg class="project-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#project-open-box"/><use href="#project-open-shaft"/><use href="#project-open-tip"/></svg>
+          </span>
+          <span class="project-year scroll-copy">Веб-приложение</span>
+          <span class="project-mobile-art art-kadr" aria-hidden="true"></span>
+        </a>
+        <a class="project" href="?project=nordline-auto" data-project="nordline-auto" data-scroll>
+          <span class="scroll-divider" data-scroll aria-hidden="true"></span>
+          <span class="project-name scroll-copy">
+            <span class="project-title">Nordline Auto</span>
+            <svg class="project-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#project-open-box"/><use href="#project-open-shaft"/><use href="#project-open-tip"/></svg>
+          </span>
+          <span class="project-year scroll-copy">PWA</span>
+          <span class="project-mobile-art art-nordline-auto" aria-hidden="true"></span>
+        </a>
+        <a class="project" href="?project=atomy" data-project="atomy" data-scroll>
+          <span class="scroll-divider" data-scroll aria-hidden="true"></span>
+          <span class="project-name scroll-copy">
+            <span class="project-title">Atomy</span>
+            <svg class="project-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#project-open-box"/><use href="#project-open-shaft"/><use href="#project-open-tip"/></svg>
+          </span>
+          <span class="project-year scroll-copy">Лэндинг</span>
+          <span class="project-mobile-art art-atomy" aria-hidden="true"></span>
+        </a>
+        <span class="scroll-divider scroll-divider-bottom" data-scroll aria-hidden="true"></span>
+        <div class="project-preview" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="contact section" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <h2 data-scroll><span class="scroll-copy">Готовы к запуску<br><em>нового проекта?</em></span></h2>
+      <div class="contact-action" data-scroll><a class="pearl-button scroll-copy" href="https://t.me/Armenmanu">Обсудить проект</a></div>
+    </section>
+    <canvas class="page-chibi" width="96" height="80" role="img" aria-label="Пиксельный чиби гуляет, поёт и спит на месяце"></canvas>
+  </main>
+  </div>
+  <main class="project-case" id="project-case" hidden>
+    <div class="case-layout">
+      <a class="case-back" href="#projects"><span aria-hidden="true">←</span> К проектам</a>
+      <div class="case-story">
+        <div class="case-overview">
+          <header class="case-intro">
+            <h1 tabindex="-1"></h1>
+            <p class="case-type"></p>
+            <div class="case-summary"></div>
+          </header>
+        </div>
+        <div class="case-gallery"></div>
+      </div>
+    </div>
+  </main>
+  <template id="case-figure">
+    <figure class="case-shot">
+      <div class="case-shot-frame">
+        <div class="case-shot-crop"><img alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <figcaption></figcaption>
+    </figure>
+  </template>
+  <div class="page-scroll" hidden>
+    <span class="page-scroll-track" aria-hidden="true"><span class="page-scroll-fill"></span></span>
+    <input class="page-scroll-input" type="range" min="0" max="100" value="0" aria-label="Прокрутка страницы">
+  </div>
+  <canvas id="project-warp" aria-hidden="true" hidden></canvas>
+</body>
+</html>
