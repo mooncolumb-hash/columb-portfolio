@@ -79,6 +79,53 @@
   outline: none;
 }
 
+.case-title-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(.25rem, 1.2vw, .75rem);
+}
+
+.case-demo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--pearl);
+  border-radius: 6px;
+}
+
+.case-demo[hidden] { display: none; }
+
+.case-demo svg {
+  grid-area: 1 / 1;
+  width: clamp(23px, 3vw, 32px);
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.case-demo .case-demo-fill {
+  stroke: url(#case-demo-gradient) var(--lavender);
+  clip-path: inset(100% 0 0);
+  transition: clip-path .4s var(--ease);
+}
+
+.case-demo:focus-visible .case-demo-fill { clip-path: inset(0); }
+
+@media (hover: hover) {
+  .case-demo:hover .case-demo-fill { clip-path: inset(0); }
+}
+
+@media (max-width: 620px) {
+  .case-title-row:has(.case-demo:not([hidden])) h1 {
+    font-size: clamp(2rem, 10vw, 3.25rem);
+  }
+}
+
 .case-summary {
   display: grid;
   gap: clamp(20px, 3vw, 34px);

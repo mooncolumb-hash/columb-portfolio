@@ -37,6 +37,7 @@ const projectCases = {
   },
   'nordline-auto': {
     title: 'Nordline Auto',
+    demoURL: 'https://broychart-demo.netlify.app/b/nordline-auto',
     sections: [
       {
         heading: 'О проекте',
@@ -122,6 +123,7 @@ function initializeProjectCases({ reducedMotion, getCanvasViewport, fitCanvas, s
   const overview = projectCase.querySelector('.case-overview');
   const intro = overview.querySelector('.case-intro');
   const summary = intro.querySelector('.case-summary');
+  const demo = intro.querySelector('.case-demo');
   const title = projectCase.querySelector('h1');
   const gallery = projectCase.querySelector('.case-gallery');
   const figureTemplate = document.querySelector('#case-figure');
@@ -241,6 +243,9 @@ function initializeProjectCases({ reducedMotion, getCanvasViewport, fitCanvas, s
     const type = projectCase.querySelector('.case-type');
     type.textContent = project.type ?? '';
     type.hidden = !project.type;
+    demo.hidden = !project.demoURL;
+    if (project.demoURL) demo.href = project.demoURL;
+    else demo.removeAttribute('href');
     const sections = project.sections ?? [
       { heading: 'О проекте', paragraphs: [project.description] },
       { heading: 'Подход', paragraphs: [project.approach] }

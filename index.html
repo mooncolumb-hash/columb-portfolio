@@ -22,15 +22,26 @@
     }
   </script>
   <link rel="stylesheet" href="style.css?v=20261208">
-  <link rel="stylesheet" href="project-cases.css?v=20261208">
+  <link rel="stylesheet" href="project-cases.css?v=20261208-2">
   <script defer src="assets/gsap.min.js"></script>
   <script defer src="moon.js"></script>
-  <script defer src="project-cases.js?v=20261208"></script>
+  <script defer src="project-cases.js?v=20261208-2"></script>
   <script defer src="app.js?v=20261208"></script>
   <script defer src="assets/chibi-clips.js"></script>
   <script defer src="chibi.js"></script>
 </head>
 <body>
+<svg class="project-icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <path id="project-open-box" d="M11 5.5H6A2.5 2.5 0 0 0 3.5 8v10A2.5 2.5 0 0 0 6 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-5" pathLength="1"/>
+    <path id="project-open-shaft" d="m10.5 13.5 10-10" pathLength="1"/>
+    <path id="project-open-tip" d="M15 3.5h5.5V9" pathLength="1"/>
+    <linearGradient id="case-demo-gradient" gradientUnits="userSpaceOnUse" x1="3" y1="21" x2="21" y2="3">
+      <stop offset="0%" stop-color="var(--lavender)"/>
+      <stop offset="100%" stop-color="var(--pearl)"/>
+    </linearGradient>
+  </defs>
+</svg>
 <div id="portfolio-home">
   <div class="loader" aria-hidden="true">
     <div class="loader-moon">
@@ -109,13 +120,6 @@
         <h2 data-scroll><span class="scroll-copy">Избранные <span class="projects-heading-end">проекты<span class="projects-moon-phase" aria-hidden="true"></span></span></span></h2>
       </div>
       <div class="project-list">
-        <svg class="project-icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <path id="project-open-box" d="M11 5.5H6A2.5 2.5 0 0 0 3.5 8v10A2.5 2.5 0 0 0 6 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-5" pathLength="1"/>
-            <path id="project-open-shaft" d="m10.5 13.5 10-10" pathLength="1"/>
-            <path id="project-open-tip" d="M15 3.5h5.5V9" pathLength="1"/>
-          </defs>
-        </svg>
         <a class="project" href="?project=kadr" data-project="kadr" data-scroll>
           <span class="scroll-divider" data-scroll aria-hidden="true"></span>
           <span class="project-name scroll-copy">
@@ -123,7 +127,7 @@
             <svg class="project-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#project-open-box"/><use href="#project-open-shaft"/><use href="#project-open-tip"/></svg>
           </span>
           <span class="project-year scroll-copy">Веб-приложение</span>
-          <span class="project-mobile-art art-kadr" aria-hidden="true"></span>
+          <span class="project-mobile-art art-kadr scroll-copy" aria-hidden="true"></span>
         </a>
         <a class="project" href="?project=nordline-auto" data-project="nordline-auto" data-scroll>
           <span class="scroll-divider" data-scroll aria-hidden="true"></span>
@@ -132,7 +136,7 @@
             <svg class="project-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#project-open-box"/><use href="#project-open-shaft"/><use href="#project-open-tip"/></svg>
           </span>
           <span class="project-year scroll-copy">PWA</span>
-          <span class="project-mobile-art art-nordline-auto" aria-hidden="true"></span>
+          <span class="project-mobile-art art-nordline-auto scroll-copy" aria-hidden="true"></span>
         </a>
         <a class="project" href="?project=atomy" data-project="atomy" data-scroll>
           <span class="scroll-divider" data-scroll aria-hidden="true"></span>
@@ -141,7 +145,7 @@
             <svg class="project-open" viewBox="0 0 24 24" aria-hidden="true"><use href="#project-open-box"/><use href="#project-open-shaft"/><use href="#project-open-tip"/></svg>
           </span>
           <span class="project-year scroll-copy">Лэндинг</span>
-          <span class="project-mobile-art art-atomy" aria-hidden="true"></span>
+          <span class="project-mobile-art art-atomy scroll-copy" aria-hidden="true"></span>
         </a>
         <span class="scroll-divider scroll-divider-bottom" data-scroll aria-hidden="true"></span>
         <div class="project-preview" aria-hidden="true"></div>
@@ -161,8 +165,14 @@
       <div class="case-story">
         <div class="case-overview">
           <header class="case-intro">
-            <h1 tabindex="-1"></h1>
             <p class="case-type"></p>
+            <div class="case-title-row">
+              <h1 tabindex="-1"></h1>
+              <a class="case-demo" target="_blank" rel="noopener" aria-label="Открыть демо Nordline Auto в новой вкладке" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#project-open-box"/><use href="#project-open-shaft"/><use href="#project-open-tip"/></svg>
+                <svg class="case-demo-fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#project-open-box"/><use href="#project-open-shaft"/><use href="#project-open-tip"/></svg>
+              </a>
+            </div>
             <div class="case-summary"></div>
           </header>
         </div>
