@@ -10,7 +10,7 @@
 .project-warping #portfolio-home { opacity: var(--warp-home-opacity, 1); }
 .project-warping #portfolio-home > main {
   scale: var(--warp-home-scale, 1);
-  transform-origin: 50% var(--warp-origin, 50%);
+  transform-origin: var(--warp-origin, 50% 50%);
   will-change: scale;
 }
 
@@ -27,7 +27,7 @@
 .project-warp-returning .case-layout {
   --arrival: var(--warp-arrival, 1);
   scale: calc(.62 + .38 * var(--arrival));
-  transform-origin: 50% var(--warp-origin, 50%);
+  transform-origin: var(--warp-origin, 50% 50%);
   filter: blur(calc(5px * (1 - var(--arrival))));
   will-change: scale, filter;
 }

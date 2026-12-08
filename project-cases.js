@@ -113,7 +113,7 @@ const projectCases = {
   }
 };
 
-function initializeProjectCases({ reducedMotion, snapshotStars, onRouteChange, onWarpChange }) {
+function initializeProjectCases({ reducedMotion, getCanvasViewport, fitCanvas, snapshotStars, drawStarTail, onRouteChange, onWarpChange }) {
   const root = document.documentElement;
   const home = document.querySelector('#portfolio-home');
   const homeContent = home.querySelector('main');
@@ -326,7 +326,7 @@ function initializeProjectCases({ reducedMotion, snapshotStars, onRouteChange, o
       const dy = height / 2 - star.y;
       const x = star.x + dx * reach;
       const y = star.y + dy * reach;
-      if (x < -3 || x > width + 3 || y < -3 || y > height + 3) continue;
+      if (x < -10 || x > width + 10 || y < -10 || y > height + 10) continue;
       const tailX = star.x + dx * previous;
       const tailY = star.y + dy * previous;
       const radius = star.radius * (1 + reach * .38);
@@ -348,6 +348,7 @@ function initializeProjectCases({ reducedMotion, snapshotStars, onRouteChange, o
       warpContext.arc(x, y, radius, 0, Math.PI * 2);
       warpContext.fill();
       warpContext.globalAlpha = 1;
+      if (star.trailing && reach < .08) drawStarTail(warpContext, x, y, brightness * (1 - reach / .08));
     }
   }
 
@@ -357,29 +358,48 @@ function initializeProjectCases({ reducedMotion, snapshotStars, onRouteChange, o
       return;
     }
 
-    const field = snapshotStars();
     root.classList.add('project-warping');
     root.classList.toggle('project-warp-returning', returning);
     home.inert = !returning;
     projectCase.inert = returning;
     onWarpChange();
     overlay.hidden = false;
-    const width = overlay.clientWidth;
-    const height = overlay.clientHeight;
-    extendStarfield(field, width, height);
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    overlay.width = Math.round(width * ratio);
-    overlay.height = Math.round(height * ratio);
-    warpContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    let viewport;
+    let field;
+    const distantStars = [];
     let black = false;
     let switched = false;
     let start;
 
+    function syncViewport() {
+      const next = getCanvasViewport();
+      if (viewport && next.left === viewport.left && next.top === viewport.top &&
+          next.width === viewport.width && next.height === viewport.height) return;
+
+      if (viewport) {
+        for (const star of distantStars) {
+          star.x *= next.width / viewport.width;
+          star.y *= next.height / viewport.height;
+        }
+      } else {
+        extendStarfield(distantStars, next.width, next.height);
+      }
+
+      viewport = next;
+      fitCanvas(overlay, warpContext, viewport);
+      field = [...snapshotStars(viewport), ...distantStars];
+      black = false;
+    }
+
     function setOrigin(element) {
-      element.style.setProperty('--warp-origin', `${height / 2 - element.getBoundingClientRect().top}px`);
+      const bounds = element.getBoundingClientRect();
+      const x = viewport.left + viewport.width / 2 - bounds.left;
+      const y = viewport.top + viewport.height / 2 - bounds.top;
+      element.style.setProperty('--warp-origin', `${x}px ${y}px`);
     }
 
     function drawFrame(time) {
+      const { width, height } = viewport;
       if (time < collapseAt) {
         const reach = convergence(time);
         overlay.style.opacity = '1';
@@ -412,6 +432,7 @@ function initializeProjectCases({ reducedMotion, snapshotStars, onRouteChange, o
         return;
       }
       const time = returning ? finishAt - elapsed : elapsed;
+      syncViewport();
       if (!switched && (returning ? time <= switchAt : time >= switchAt)) {
         changeRoute();
         if (returning) setOrigin(homeContent);
@@ -422,6 +443,7 @@ function initializeProjectCases({ reducedMotion, snapshotStars, onRouteChange, o
       else warpFrame = requestAnimationFrame(tick);
     }
 
+    syncViewport();
     setOrigin(returning ? caseLayout : homeContent);
     drawFrame(returning ? finishAt : 0);
     warpFrame = requestAnimationFrame(tick);

@@ -32,6 +32,11 @@
 @media(max-width:800px){.header{height:85px}.hero{min-height:680px;max-height:none;height:100svh;padding:130px 7% 74px;align-items:flex-end}.hero-content{width:100%}h1{font-size:clamp(2.5rem,8vw,4.25rem);max-width:520px}.hero-description{font-size:15px;margin-top:22px}.moon-scene{width:85vw;height:85vw;right:-22vw;top:140px;transform:translateY(-30%)}.section{padding:85px 7%}.project-preview{display:none}.contact{margin-top:-40px;padding-top:20px;padding-bottom:220px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.loader{display:none!important}}
 
+@media (max-width: 800px) {
+  .hero { padding-bottom: clamp(52px, calc(18svh - 70px), 74px); }
+  .moon-scene { top: clamp(108px, calc(20svh - 24px), 140px); }
+}
+
 .art-kadr { --project-preview-image: url('assets/cases/kadr-preview.png'); }
 .art-nordline-auto { --project-preview-image: url('assets/cases/nordline-home.png'); }
 .art-atomy { --project-preview-image: url('assets/cases/atomy-hero.png'); }

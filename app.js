@@ -143,36 +143,81 @@ const context = canvas.getContext('2d');
 let stars = [];
 let animationFrame;
 let lastFrameTime;
+let starViewport;
 
-function resizeStars() {
+function getCanvasViewport() {
+  const viewport = window.visualViewport;
+  return {
+    left: viewport?.offsetLeft ?? 0,
+    top: viewport?.offsetTop ?? 0,
+    width: viewport?.width ?? document.documentElement.clientWidth,
+    height: viewport?.height ?? innerHeight
+  };
+}
+
+function fitCanvas(surface, drawing, { left, top, width, height }) {
+  surface.style.left = `${left}px`;
+  surface.style.top = `${top}px`;
+  surface.style.width = `${width}px`;
+  surface.style.height = `${height}px`;
   const ratio = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = innerWidth * ratio;
-  canvas.height = innerHeight * ratio;
-  context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  stars = Array.from({ length: Math.min(90, 14 + Math.floor(innerWidth / 18)) }, (_, index) => ({
-    x: Math.random() * innerWidth,
-    y: Math.random() * innerHeight,
-    speed: innerHeight / (10 + Math.random() * 12),
-    radius: index % 5 === 0 ? 1.1 : .65,
-    alpha: .2 + Math.random() * .28,
-    trailing: index % 6 === 0
-  }));
+  const pixelWidth = Math.max(1, Math.round(width * ratio));
+  const pixelHeight = Math.max(1, Math.round(height * ratio));
+  if (surface.width !== pixelWidth) surface.width = pixelWidth;
+  if (surface.height !== pixelHeight) surface.height = pixelHeight;
+  drawing.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+}
+
+function resizeStars(viewport = getCanvasViewport()) {
+  const { width, height } = viewport;
+  if (starViewport) {
+    const scaleX = width / starViewport.width;
+    const scaleY = height / starViewport.height;
+    for (const star of stars) {
+      star.x *= scaleX;
+      star.y *= scaleY;
+      star.speed *= scaleY;
+    }
+  } else {
+    stars = Array.from({ length: Math.min(90, 14 + Math.floor(width / 18)) }, (_, index) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      speed: height / (10 + Math.random() * 12),
+      radius: index % 5 === 0 ? 1.1 : .65,
+      alpha: .2 + Math.random() * .28,
+      trailing: index % 6 === 0
+    }));
+  }
+  starViewport = viewport;
+  fitCanvas(canvas, context, viewport);
   drawStars();
 }
 
 function starOpacity(star, moving) {
-  const edgeFade = moving ? Math.min(1, (star.y + 20) / 95, (innerHeight + 20 - star.y) / 110) : 1;
+  const edgeFade = moving ? Math.max(0, Math.min(1, (star.y + 20) / 95, (starViewport.height + 20 - star.y) / 110)) : 1;
   return star.alpha * edgeFade;
+}
+
+function drawStarTail(drawing, x, y, opacity) {
+  drawing.globalAlpha = opacity * .48;
+  drawing.strokeStyle = '#d7c6ea';
+  drawing.lineWidth = 1;
+  drawing.beginPath();
+  drawing.moveTo(x, y);
+  drawing.lineTo(x + 1.5, y - 8);
+  drawing.stroke();
+  drawing.globalAlpha = 1;
 }
 
 function drawStars(elapsed = 0) {
   const moving = !reducedMotion.matches;
-  context.clearRect(0, 0, innerWidth, innerHeight);
+  const { width, height } = starViewport;
+  context.clearRect(0, 0, width, height);
   for (const star of stars) {
     star.y += star.speed * elapsed;
     star.x -= star.speed * elapsed * .18;
-    if (star.y > innerHeight + 20 || star.x < -20) {
-      star.x = Math.random() * innerWidth;
+    if (star.y > height + 20 || star.x < -20) {
+      star.x = Math.random() * width;
       star.y = -20;
     }
 
@@ -182,14 +227,7 @@ function drawStars(elapsed = 0) {
     context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
     context.fill();
 
-    if (moving && star.trailing) {
-      context.globalAlpha *= .48;
-      context.strokeStyle = '#d7c6ea';
-      context.beginPath();
-      context.moveTo(star.x, star.y);
-      context.lineTo(star.x + 1.5, star.y - 8);
-      context.stroke();
-    }
+    if (moving && star.trailing) drawStarTail(context, star.x, star.y, context.globalAlpha);
   }
   context.globalAlpha = 1;
 }
@@ -210,13 +248,22 @@ function updateMotion() {
 }
 resizeStars();
 updateMotion();
-window.addEventListener('resize', resizeStars);
+const updateStarViewport = () => resizeStars();
+window.addEventListener('resize', updateStarViewport);
+window.visualViewport?.addEventListener('resize', updateStarViewport);
+window.visualViewport?.addEventListener('scroll', updateStarViewport);
 document.addEventListener('visibilitychange', updateMotion);
 reducedMotion.addEventListener('change', updateMotion);
 
 initializeProjectCases({
   reducedMotion,
-  snapshotStars: () => stars.map(star => ({ ...star, opacity: starOpacity(star, true) })),
+  getCanvasViewport,
+  fitCanvas,
+  drawStarTail,
+  snapshotStars(viewport) {
+    resizeStars(viewport);
+    return stars.map(star => ({ ...star, opacity: starOpacity(star, true) }));
+  },
   onWarpChange: updateMotion,
   onRouteChange() {
     updateMotion();
